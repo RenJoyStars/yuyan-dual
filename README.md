@@ -1,233 +1,48 @@
-<img src="docs/banner.png" alt="语燕输入法双屏版" width="100%">
+<p align="center">
+  <img src="docs/banner.png" alt="语燕输入法双屏版" width="100%">
+</p>
 
-# 语燕输入法双屏版（RenJoy 维护版）
+<h1 align="center">语燕输入法双屏版</h1>
 
-[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/RenJoyStars/yuyan-dual)](https://github.com/RenJoyStars/yuyan-dual/releases)
-![Platform](https://img.shields.io/badge/Android-8.0%2B%20%C2%B7%20arm64-green)
-![Size](https://img.shields.io/badge/APK-91MB-lightgrey)
+<p align="center">
+  <strong>面向 AYN Thor 等双屏安卓掌机的语燕输入法维护版</strong><br>
+  <sub>移除离线语音 · 修复远程桌面键盘 · 双屏布局精修 · 补全 Rime 词库</sub>
+</p>
 
-本项目是 [语燕双屏版](https://github.com/Maditer/YuyanDual) 的衍生维护版本，面向 **AYN Thor 这类双屏安卓掌机**。
-在原版基础上做了这些改动：
+<p align="center">
+  <img alt="Android" src="https://img.shields.io/badge/Android-8.0%2B%20arm64-1D1D1F?style=flat-square">
+  <img alt="Rime" src="https://img.shields.io/badge/Engine-Rime-0071E3?style=flat-square">
+  <img alt="License" src="https://img.shields.io/badge/License-GPL--3.0-6E6E73?style=flat-square">
+</p>
 
-- **移除离线语音输入**（sherpa-ncnn）：连录音权限、权限请求页、语音设置页一并去掉，
-  安装包从 135MB 降到 47MB（后续加了主题与样式资源，当前约 91MB）
-- **修复 UU远程里点输入框不弹键盘**：远程桌面类应用强制「键盘与输入框同屏」
-- **双屏界面整理**：发送键改成胶囊形（不再被拉成椭圆）、键盘高度按屏幕实际高度计算、
-  主副屏输入视图重新绑定（副屏用完回主屏不再失灵）、切输入框不再闪、副屏旋转后自动重排
-- **补回 Rime 词库与预编译方案**：原仓库 `.gitignore` 把 `*.yaml/*.bin/*.txt` 全忽略了，
-  直接 clone 编出来的包**一个字也打不出来**，这里已补全
-- **聊天应用回车即发送**：微信、QQ、企业微信、钉钉、飞书这些输入框是多行的，
-  `imeOptions` 里根本不声明「发送」，所以按回车只会换行。现在按包名（以及应用名关键词）识别后，
-  回车直接走 `IME_ACTION_SEND` 发出去，**长按回车仍然是换行**。
-  开关在「设置 → 键盘 → 聊天应用回车即发送」，默认开启
-
-## 下载安装
-
-到 [Releases](https://github.com/RenJoyStars/yuyan-dual/releases/latest) 下载最新版
-（**v0.3.10**，arm64-v8a，约 91MB）。
-
-1. 安装 APK
-2. 「设置 → 系统 → 语言和输入法」中启用「语燕输入法」并设为默认
-3. 首次打开应用会复制词库（约 65MB，等十几秒）
-
-> ⚠️ 包名是 `com.yuyan.pinyin.online.release`，与官方版**不同，不能覆盖安装**。
-> 已装官方版请先卸载（卸载会清掉个人习惯记录，词库在安装包里不受影响）。
-
-## 界面一览
-
-| 九键拼音 | 全键拼音 |
-|---|---|
-| ![九键](images/t9_pinyin.jpg) | ![全键](images/qwerty_pinyin.jpg) |
-
-| 双拼 | 手写 |
-|---|---|
-| ![双拼](images/double_pinyin.jpg) | ![手写](images/writing_pinyin.jpg) |
-
-| 表情 | 悬浮键盘 |
-|---|---|
-| ![表情](images/emoji.jpg) | ![悬浮](images/float.jpg) |
-
-| 单手模式 | 深色主题 |
-|---|---|
-| ![单手](images/onehand.jpg) | ![深色](images/dark.jpg) |
-
-| 设置 | 剪贴板 |
-|---|---|
-| ![设置](images/setting.jpg) | ![剪贴板](images/clipboard.jpg) |
-
-| 数字键盘 | 文本编辑 |
-|---|---|
-| ![数字键盘](images/number.jpg) | ![文本编辑](images/textedit.jpg) |
-
-<sub>截图为上游版本的界面，本版除「发送键改为胶囊形」「移除语音输入」外基本一致。</sub>
-
-## 协议与来源
-
-- 本仓库遵循 **GPL-3.0**（见 [LICENSE](LICENSE)），与上游一致；分发或修改同样需以 GPL-3.0 开源
-- 上游链路：[Maditer/YuyanDual](https://github.com/Maditer/YuyanDual) → [gurecn/YuyanIme](https://github.com/gurecn/YuyanIme) → [Rime / librime](https://github.com/rime/librime)
-- `app/src/main/assets/rime/` 下的词库与预编译方案取自原作者发布的安装包，随本项目以 GPL-3.0 一并分发
-- 输入法内核（`libyuyanime.so` 等）与手写模型版权归原作者，本仓库仅做界面与行为层面的修改
-
-### 原作者说明（保留）
-
-1. [语燕双屏版](https://github.com/Maditer/YuyanDual)以[语燕输入法](https://github.com/gurecn/YuyanIme)为基础，增加了对双屏安卓设备（目前只有 AYN Thor）的支持，并对一些功能做了个性化调整
-2. 如果使用当中遇到问题，欢迎提交反馈，但我不保证能解决所有问题，因为我一行代码也不会写，全是 AI 写的 ^_^
-3. 对项目感兴趣的大佬欢迎自取源码并进行优化
-
-### 项目参考与鸣谢
-1. [语燕输入法](https://github.com/gurecn/YuyanIme)
-2. [Rime引擎](https://github.com/rime/librime)
-3. [sherpa-ncnn](https://github.com/k2-fsa/sherpa-ncnn)
-
-## 构建安装包
-
-```sh
-./gradlew :app:assembleDualscreenRelease
-```
-
-- **包名**：`com.yuyan.pinyin.online.release`（**不能改成 `com.yuyan.pinyin.online`**）
-- **签名**：`keystore/keystore.properties` + `keystore/yuyan-release.jks`（都在 `.gitignore` 里，丢了就发不出升级包，务必单独备份）
-
-> ⚠️ **包名白名单（踩过的坑）**
-> `libyuyanime.so` 里硬编码了可用包名：`com.yuyan.pinyin.online.release` /
-> `com.yuyan.pinyin.online.debug` / `com.yuyan.pinyin.offline.release` / `com.yuyan.pinyin.offline.debug`。
-> 改成白名单以外的包名（例如为了覆盖官方版而用 `com.yuyan.pinyin.online`），Rime 引擎会在
-> `startupRime()` 里**静默拒绝初始化**：键盘能弹出、按键有动画，但中英文都上不了屏、候选栏永远空，
-> logcat 里连 `rime.yuyan` 日志都没有。这是闭源 SDK 的授权校验，不是 bug。
-
-### 词库
-
-`app/src/main/assets/rime/build/` 是预编译的 Rime 方案与词库（`pinyin.table.bin` 65MB 为词条表、
-`t9_pinyin.prism.bin` 为九键音节索引）。这套文件上游仓库里没有（被 `.gitignore` 漏掉），
-缺失时编出来的包完全打不出中文。换成熟词库需要用 librime 重新编译 table + 重建九键 prism。
+<p align="center">
+  <a href="https://github.com/RenJoyStars/yuyan-dual/releases/latest">下载最新 APK</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/Maditer/YuyanDual">上游项目</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/RenJoyStars">维护者主页</a>
+</p>
 
 ---
 
-## 更新日志
+## 核心改动（基于 [Maditer/YuyanDual](https://github.com/Maditer/YuyanDual)）
 
-## 0.3.9（2026-11-16）
+| 模块 | 说明 |
+| :--- | :--- |
+| **精简离线语音** | 移除 sherpa-ncnn 离线语音与录音权限，大幅缩减安装包体积 |
+| **远程桌面修复** | 修复 UU 远程等应用内点击输入框不弹出键盘的问题，强制键盘与输入框同屏 |
+| **双屏界面整理** | 发送键改为胶囊形、按屏幕真实高度计算键盘高度、修复副屏切回主屏失灵与旋转重排 |
+| **补全 Rime 词库** | 补回预编译 Rime 方案与词库文件，克隆源码即可直接编译出可用安装包 |
+| **聊天回车即发送** | 微信、QQ、企业微信、钉钉、飞书内回车直接发送，长按回车保留换行（可在键盘设置开关） |
 
-### 修复
-- **数字九宫格按了什么都不上屏（0.3.3 那次没真修好）**：修复代码写在 `processInput()` 里，
-  但 `processKey()` 的分流只认「中文 / 英文」两种模式。数字盘 `MASK_SKB_LAYOUT_NUMBER` 的
-  语言位是 `0x5000`，`isChinese`、`isEnglish` 同时为假，实际走进了 `processEnglishKey()` ——
-  那边只会 `sendKeyEvent(KEYCODE_1..9)`，普通输入框不认，按下去毫无反应。
-  **那段修复从来没被执行过**。现在分流条件补上 `isNumberSkb`，数字盘按键直接 `commitText`。
-- **数字九宫格没有 0**：四个键盘风格的三行布局都只有 1–9，`KEYCODE_0` 从未排进任何一行
-  （DEL 挤在第一行、@ 在第三行）。新增第四行单独放 0，左对齐 4、7 那一列；
-  行高由 1/4 改为 1/5，左侧竖长条键（符号入口）同步贯穿整个数字区。
-- **微信风格数字「看得见摸不着」**：1–0 画在字母键的上标位（`labelSmall`），绘制时由
-  `skbStyleMode == Wx` 单独放行，但**长按取候选**和**上滑出符号**这两处只认「附注符号」开关。
-  一旦关掉附注符号，键面印着数字却长按没有、上滑也没有，三条路全断。
-  现在两处都补了 `Wx` 例外，数字跟着微信风格走，不再受附注符号开关牵连。
+## 安装说明
 
-## 0.3.8（2026-11-04）
+1. 前往 [Releases](https://github.com/RenJoyStars/yuyan-dual/releases/latest) 下载 `arm64-v8a` 安装包；
+2. 安装后在「系统 → 语言和输入法」中启用并设为默认输入法；
+3. 首次打开会解压词库（约十余秒）。
 
-### 新增
-- **「微信」键盘风格**（主题设置 → 键盘风格）：`1–0` 作为 QWERTY 第一排的上标（不另占一行）、
-  第三行为 Shift + Z–M + 删除、底栏六键为 `123 / 表情 / ，/ 空格 / 中英 / 发送`，
-  附注小字符居中显示并淡化。
-- **「微信深色 / 微信浅色」主题**：候选栏与键盘底同色（消除顶部割裂带）、
-  按键按明度分档、回车用微信绿。
-- **编辑手势**：删除键长按上滑清空、下滑恢复；空格键左右滑动移光标；长按回车只换行。
-- **键盘字重改为 Medium**（`sans-serif-medium`），比常规体厚一档、比 Bold 柔和。
+> 包名为 `com.yuyan.pinyin.online.release`，与官方版不兼容，安装前请先卸载官方版。
 
-### 修复
-- **副屏键盘顶部黑边**：副屏全屏模式下窗口铺满整屏，但内容按比例算，比例不到 1.0 就留黑边。
-  现在全屏模式强制按 100% 计算。
-- **「主屏激活时强制全屏」开关是死的**：只被「重置设置」写过，业务代码从未读取。
-  现已接入，关掉后副屏键盘只占底部一条。
+## 开源协议
 
-### 变更
-- 左上角候选栏入口图标由应用 logo 改为**齿轮**（菜单展开时仍显示上箭头）。
-
-## 0.3.3（2026-11-04）
-
-### 修复
-- **下屏键盘铺不满**：候选栏高度原来是「加」在键盘高度之上的（键盘 × 0.29），
-  窗口总高必然超过屏幕，只好反过来把键盘压到 ~74%，拖到顶也填不满。
-  现在候选栏从窗口总高里**扣**，比例＝整个输入法窗口占下屏的比例，`1.0` 即严丝合缝铺满。
-  副屏默认值改为 1.0，旧默认值 0.7 自动迁移，拖动上限放宽到 1.0（主屏仍限制 0.9）。
-- **数字九宫格打不出数字**：数字键原来和字母走同一条路进拼音引擎，
-  而九键方案里 1–9 是编码、不是字符，结果只出候选词、数字上不了屏。
-  数字键盘模式下改为直接提交字符，并用 keyCode 换算，不依赖 `unicodeChar`。
-- **回车不发送**：`IME_FLAG_NO_ENTER_ACTION` 原先排在最前面判断，
-  聊天类应用的多行输入框几乎都带这个标志，于是声明的 `IME_ACTION_SEND` 被无视，
-  退化成发一个原始回车（= 换行）。改为「自定义动作 → 明确动作（发送/前往/搜索/完成/下一项）→ 换行」的顺序。
-
-## 0.3（私有维护版）
-### 移除
-1. 删除离线语音输入（sherpa-ncnn）：按住空格说话、语音设置页、语音相关权限一并去掉
-   - 同时移除 `RECORD_AUDIO` / `MODIFY_AUDIO_SETTINGS` 权限与权限请求 Activity
-   - 仓库里只留了 `.param`，语音模型 `.bin` 本来就不在版本库内
-
-### 修复
-1. **UU远程（`com.netease.uuremote`）里点输入框不弹键盘**：该应用强制「键盘与输入框同屏」，
-   不再按「主屏横屏 → 键盘去副屏」的规则送走
-2. 副屏处于熄屏状态（`Display.STATE_OFF`）时不再把键盘送过去，回落到主屏显示
-3. **发送/回车键被拉成椭圆**：旧代码用 `GradientDrawable.OVAL`，椭圆的宽高实际是
-   「横向边距+半径 × 纵向边距+半径」，切换布局（回车占两行）或拖高度改变单元格比例后
-   就会从圆变成明显的扁椭圆（键盘调矮时最明显）。改成圆角恒取短边一半的胶囊形。
-4. **调键盘高度时闪烁、候选栏被挤掉**：拖动时原来会 `rootView.setLayoutParams(...)`，
-   改的是整棵视图树的根（等于把 IME 窗口强行压成只有键盘那么高）。去掉该调用，交给
-   `onMeasure` 自然跟随；同时高度没变时不再重建键盘，少一次闪烁。
-5. **副屏调整高度按主屏尺寸重算**：拖动/重置调的是 `initData()`（Launcher 的主屏 metrics），
-   主副屏分辨率不同时键盘宽高与实际窗口对不上、键位被拉变形。改用当前屏幕 Context 的 metrics。
-6. **横屏时键盘高度算成 `max(宽,高) × 比例`**：1920×1080 的副屏按 1920 算，0.5 的比例就是
-   960px（占屏幕 89%），0.7 直接 1344px —— 比屏幕还高、顶部被裁。改为按屏幕实际高度算
-   （比例＝占屏幕高度的几分之几），并把「键盘+候选栏」限制在屏幕 96% 内。
-
-### 双屏体验优化
-1. **单屏横屏不再当成副屏全屏**：`宽度≥1920` 原来会直接判定为副屏全屏（键盘 70% 高），
-   单屏横屏手机/平板会因此被键盘遮掉大半屏。现在只有真的存在可用的副屏才走这条路。
-2. **副屏起不来时回退本屏比例**：该送副屏但创建失败（被占用/熄屏）时，状态退回本屏，
-   避免键盘按全屏比例铺在主屏上。
-3. **主副屏输入视图的绑定修正**：`KeyboardManager` 和按键气泡层都是单例，原来谁最后被构造
-   就挂在谁身上 —— 副屏用完回到主屏后，切布局/长按气泡会作用到已经消失的那块屏。现在每次
-   开始输入都会重新绑定到当前屏幕的视图。
-4. **切输入框不再闪**：已经显示在同一块副屏且显示状态没变时复用原窗口，不再 dismiss 重建。
-5. **副屏旋转/改分辨率后自动重排**：`onDisplayChanged` 里按新尺寸重算环境并重建键盘。
-6. **拖动键盘高度留白越界修正**：悬浮模式往上拖会把键盘整块推出屏幕，加了上限。
-7. **「重置高度」按当前状态恢复**：原来统一写 0.3（副屏全屏默认 0.7，重置后突然矮一半），
-   现在按 PrimaryPortrait/SecondaryPortrait/SecondaryLandscape/SecondaryFullscreen 各自的默认值恢复。
-8. **高度比例做了取值保护**：历史偏好里 0/负数会回落到默认值；拖动范围限制在 0.25–0.85，
-   避免负高度（MeasureSpec 会崩）和候选栏被顶出屏幕。
-9. 删掉遗留的调试覆盖层代码（`buildDebugOverlay` / `refreshDebugLabel` 等，本来全是注释），
-   `KeyboardPresentation` 的重复分支合并成一套。
-
-## 2025-11-07
-### 新增：
-支持语音输入，按住空格说话即可输入
-  - 基于[sherpa-ncnn](https://github.com/k2-fsa/sherpa-ncnn)语音识别引擎
-  - 纯离线，不消耗流量；边说话边识别；支持中英双语
-### 优化：
-1. 优化：重写了键盘类型判断逻辑，更稳定。现在在两块屏幕间快速切换键盘，不容易出现键盘显示错位的问题
-2. 优化：emoji 键盘底部的一行控制图标放大，更容易点击
-3. 优化：菜单栏的图标大小优化，更容易点击，尤其是副屏竖屏状态下
-### 修复：
-1. 修复：在任务管理器“全部清除”导致默认输入法失效的问题
-2. 修复：imeOptions 失效问题。现在在夸克里打完字，点右下角的按钮可以直接搜索，而不是换行了
-3. 修复：副屏键盘出现时，原应用输入框不抬起的问题。现在输入法会正常给应用传递键盘高度，但实测部分应用无效，可能是因为副屏尺寸太小，应用不兼容
-### 已知问题：
-1. 部分应用在横屏状态下，需要点击两次输入框才出现键盘
-2. 调节键盘高度时，拖拽不是很顺滑，有点闪烁
-3. 长按删除键，出现“上滑清空”的按钮，在不同键盘高度下位置和大小有一点怪
-4. 某些极端情况下还是有键盘错位的情况，需要收起再展开
-
-## 2025-10-31
-### 新增与优化：
-1. 增加了对双屏设备的支持：当主屏处在横屏状态时，调用的输入法会在副屏出现，方便使用
-2. 区分了“主屏横屏、主屏竖屏、副屏横屏、副屏竖屏”四种键盘显示状态，可以单独调整高度，互不影响
-3. [设置-键盘-主题]页面适配了横屏
-### 删减功能：
-为了减少兼容性问题，提高可维护性，删除了部分（个人）不常用的功能
-1. 悬浮键盘
-2. 单手模式
-3. 花漾字
-4. 全面屏优化设置
-### 已知问题：
-1. ~~在任务管理器“全部清除”会导致默认输入法的状态被清空，需要重新选择。这个问题原版也存在，可以在任务管理器中下拉输入法窗口，锁定应用即可~~
-2. ~~当一块屏幕已经呼出输入法时，在另一块屏幕重复呼出，有概率键盘状态不会刷新。只需先把之前的键盘收起再呼出即可~~
-2. 在副屏上运行竖屏应用时，主屏横屏呼出键盘，会导致键盘以竖向显示，UI错位。需要先退出副屏的竖屏应用再使用
-3. ~~emoji界面底部切tab的按钮偏小；副屏竖屏键盘的菜单栏按钮偏小。~~
+基于 [GNU General Public License v3.0](LICENSE) 开源，完整遵循上游协议并致谢原作者。
